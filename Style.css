@@ -1,0 +1,342 @@
+/* ============================================
+   TOKENS
+   ============================================ */
+:root {
+  --bg: #0a0e17;
+  --surface: #131a2b;
+  --surface-hover: #16203a;
+  --border: #1f2a42;
+  --border-hover: #2c4068;
+  --text: #e8ecf4;
+  --muted: #8b96ac;
+  --accent: #5eb8ff;
+  --accent-soft: #5eb8ff1a;
+  --accent2: #ffb454;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+  line-height: 1.6;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+section[id] {
+  scroll-margin-top: 75px;
+}
+
+h1, h2, h3 {
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.mono-tag, .eyebrow, .card-tag {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* ============================================
+   NAV
+   ============================================ */
+header {
+  position: sticky;
+  top: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 32px;
+  background: rgba(10, 14, 23, 0.85);
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--text);
+}
+
+.logo span {
+  color: var(--accent);
+}
+
+nav a {
+  color: var(--muted);
+  margin-left: 22px;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+nav a:hover {
+  color: var(--text);
+}
+
+nav a.active-link {
+  color: var(--accent);
+}
+
+/* ============================================
+   HERO
+   ============================================ */
+.hero {
+  text-align: center;
+  padding: 110px 20px 90px;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.mono-tag {
+  display: inline-block;
+  color: var(--accent2);
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+  margin-bottom: 24px;
+  opacity: 0.85;
+}
+
+.hero-img {
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  border: 3px solid var(--accent);
+  box-shadow: 0 0 40px var(--accent-soft);
+  object-fit: cover;
+}
+
+.hero h1 {
+  margin-top: 22px;
+  font-size: 2.2rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.hero span {
+  color: var(--accent);
+}
+
+.typing {
+  margin-top: 12px;
+  color: var(--muted);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.95rem;
+  min-height: 1.4em;
+}
+
+/* BUTTON */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 28px;
+  padding: 12px 26px;
+  background: var(--accent);
+  color: #06121f;
+  font-weight: 600;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px var(--accent-soft);
+}
+
+/* ============================================
+   SECTIONS
+   ============================================ */
+.section {
+  padding: 80px 24px;
+  text-align: center;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.eyebrow {
+  color: var(--accent2);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.section h1 {
+  color: var(--text);
+  font-size: 1.8rem;
+  font-weight: 600;
+  margin-bottom: 36px;
+}
+
+/* ============================================
+   GRID & CARDS (bigger, structured)
+   ============================================ */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 22px;
+  text-align: left;
+}
+
+.card {
+  background: var(--surface);
+  padding: 32px 28px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  transition: transform 0.3s, border-color 0.3s, background 0.3s;
+  position: relative;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  border-color: var(--border-hover);
+  background: var(--surface-hover);
+}
+
+.card-wide {
+  max-width: 760px;
+  margin: 0 auto;
+  text-align: left;
+  font-size: 1.05rem;
+  color: var(--text);
+}
+
+.card-tag {
+  display: inline-block;
+  font-size: 0.7rem;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 4px 10px;
+  border-radius: 20px;
+  margin-bottom: 18px;
+  letter-spacing: 0.03em;
+}
+
+.skill-card i,
+.project-card i,
+.edu-card i {
+  display: block;
+  font-size: 1.8rem;
+  margin-bottom: 16px;
+}
+
+.skill-card h3,
+.project-card h3,
+.edu-card h3 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.skill-card p,
+.project-card p,
+.edu-card p {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.project-card,
+.edu-card {
+  grid-column: span 1;
+}
+
+/* CONTACT CARDS — horizontal layout */
+.contact-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.contact-card i {
+  font-size: 1.6rem;
+  flex-shrink: 0;
+}
+
+.contact-card .card-tag {
+  margin-bottom: 6px;
+}
+
+.contact-card p {
+  font-size: 1rem;
+  color: var(--text);
+}
+
+.contact-card a {
+  color: var(--text);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.contact-card a:hover {
+  color: var(--accent);
+}
+
+/* ICON COLORS */
+.icon-blue { color: #5eb8ff; }
+.icon-pink { color: #ff6fb0; }
+.icon-orange { color: #ffb454; }
+.icon-green { color: #4ade80; }
+.icon-red { color: #ff6464; }
+.icon-purple { color: #b48cff; }
+
+/* ============================================
+   FOOTER
+   ============================================ */
+footer {
+  text-align: center;
+  padding: 28px;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* ============================================
+   REVEAL ANIMATION
+   ============================================ */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: 0.8s;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 640px) {
+  header {
+    padding: 14px 18px;
+  }
+  nav a {
+    margin-left: 12px;
+    font-size: 0.85rem;
+  }
+  .hero h1 {
+    font-size: 1.7rem;
+  }
+  .card {
+    padding: 24px 20px;
+  }
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal, .card, .btn { transition: none; }
+}
